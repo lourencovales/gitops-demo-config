@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prod
+
+resources:
+- ../../base
+
+nameSuffix: -prod
+
+replicas:
+- name: gitops-demo
+  count: 3
+
+patches:
+- target:
+    kind: Deployment
+    name: gitops-demo
+  patch: |
+    - op: replace
+      path: /spec/template/spec/containers/0/resources
+      value:
+        requests:
+          memory: "128Mi"
+          cpu: "100m"
+        limits:
+          memory: "256Mi"
+          cpu: "200m"
+
+configMapGenerator:
+- name: gitops-demo-config
+  behavior: merge
+  literals:
+  - log_level=warn
+  - feature_flag=false
+
