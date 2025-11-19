@@ -10,7 +10,7 @@ resources:
 - configmap.yaml
 
 images:
-- name: git.assilvestrar.club/gitops-admin/gitops-demo-app
+- name: git.assilvestrar.club/gitops/gitops-demo-app
   newTag: latest
 
 labels:

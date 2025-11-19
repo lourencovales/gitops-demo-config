@@ -10,7 +10,7 @@ nameSuffix: -dev
 
 replicas:
 - name: gitops-demo
-  count: 1
+  count: 2
 
 patches:
 - target:
