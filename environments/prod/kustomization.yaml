@@ -5,12 +5,13 @@ namespace: prod
 
 resources:
 - ../../base
+- ingress.yaml
 
 nameSuffix: -prod
 
 replicas:
 - name: gitops-demo
-  count: 3
+  count: 2
 
 patches:
 - target:
