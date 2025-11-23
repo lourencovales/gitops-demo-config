@@ -28,7 +28,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/image
-        value: "git.assilvestrar.club/gitops/gitops-demo-app:fec2b2fc9878d828a940c5343238453e7a5df955"
+        value: "git.assilvestrar.club/gitops/gitops-demo-app:186a4d6c13970e9a489801a40fa4c82d377b630b"
 configMapGenerator:
   - name: gitops-demo-config
     behavior: merge
