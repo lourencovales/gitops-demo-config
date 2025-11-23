@@ -28,6 +28,13 @@ patches:
           memory: "256Mi"
           cpu: "200m"
 
+- target:
+    kind: Deployment
+    name: gitops-demo
+  patch: |
+    - op: replace
+      path: /spec/template/spec/containers/0/image
+      value: "git.assilvestrar.club/gitops/gitops-demo-app:latest"
 configMapGenerator:
 - name: gitops-demo-config
   behavior: merge
