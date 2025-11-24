@@ -1,44 +1,37 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 namespace: staging
-
 resources:
-- ../../base
-- ingress.yaml
-
+  - ../../base
+  - ingress.yaml
 nameSuffix: -staging
-
 replicas:
-- name: gitops-demo
-  count: 2
-
+  - name: gitops-demo
+    count: 2
 patches:
-- target:
-    kind: Deployment
-    name: gitops-demo
-  patch: |
-    - op: replace
-      path: /spec/template/spec/containers/0/resources
-      value:
-        requests:
-          memory: "64Mi"
-          cpu: "50m"
-        limits:
-          memory: "128Mi"
-          cpu: "100m"
-
-- target:
-    kind: Deployment
-    name: gitops-demo
-  patch: |
-    - op: replace
-      path: /spec/template/spec/containers/0/image
-      value: "git.assilvestrar.club/gitops/gitops-demo-app:latest"
+  - target:
+      kind: Deployment
+      name: gitops-demo
+    patch: |
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+  - target:
+      kind: Deployment
+      name: gitops-demo
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: "git.assilvestrar.club/gitops/gitops-demo-app:8e08340ef567b0cafcd26ac84de6223d3b26c701"
 configMapGenerator:
-- name: gitops-demo-config
-  behavior: merge
-  literals:
-  - log_level=info
-  - feature_flag=true
-
+  - name: gitops-demo-config
+    behavior: merge
+    literals:
+      - log_level=info
+      - feature_flag=true
