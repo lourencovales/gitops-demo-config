@@ -6,6 +6,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: selfsigned-issuer
 spec:
+  ingressClassName: cilium
   tls:
   - hosts:
     - staging.gitops-demo.local
