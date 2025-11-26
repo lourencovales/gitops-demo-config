@@ -1,0 +1,31 @@
+grafana:
+  adminPassword: ---
+  persistence:
+    enabled: true
+    size: 5Gi
+  ingress:
+    enabled: true
+    ingressClassName: cilium
+    hosts:
+    - grafana.gitops-demo.local
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    serviceMonitorSelector:
+      matchLabels: {}  # Watch all ServiceMonitors regardless of labels
+    serviceMonitorNamespaceSelector:
+      matchLabels: {}  # Watch ServiceMonitors in all namespaces
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+alertmanager:
+  enabled: true
+  ingress:
+    enabled: true
+    ingressClassName: cilium
+    hosts:
+    - alerts.gitops-demo.local
