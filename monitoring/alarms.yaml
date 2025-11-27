@@ -4,6 +4,7 @@ metadata:
   name: gitops-demo-alerts
   namespace: monitoring
   labels:
+    release: prometheus
     prometheus: kube-prometheus
     role: alert-rules
 spec:
